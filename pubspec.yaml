@@ -1,0 +1,41 @@
+name: profile_card_app
+description: "A new Flutter project."
+
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# Version and build number
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+# Dependencies specify other packages that your package needs in order to work.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Cupertino icons for iOS style icons
+  cupertino_icons: ^1.0.8
+
+  # Font Awesome for WhatsApp icon (compatible version)
+  font_awesome_flutter: ^10.10.0
+
+  # URL launcher to open WhatsApp
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Recommended lints for good coding practices
+  flutter_lints: ^5.0.0
+
+# Flutter section
+flutter:
+  uses-material-design: true
+
+  # Assets section (make sure your image exists at this path)
+  assets:
+    - assets/images/profile.jpg
