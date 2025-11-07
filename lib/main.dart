@@ -13,22 +13,22 @@ class ProfileCardApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: const Text("ProfileCardApp"),
+          title: const Text("Profile Card App"),
           centerTitle: true,
           backgroundColor: Colors.blueAccent,
         ),
-        body: const ProfileCard(),
+        body: ProfileCard(), // <-- removed const
       ),
     );
   }
 }
 
 class ProfileCard extends StatelessWidget {
-  const ProfileCard({super.key});
+  ProfileCard({super.key});
 
   final String whatsappNumber = "256706192292";
   final String phoneNumber = "+256394859960";
-  final String emailAddress = "julianamusiimenta0@gmail.com";
+  final String emailAddress = "wanyetsecharity@gmail.com";
 
   void openWhatsApp() async {
     final url = Uri.parse("https://wa.me/$whatsappNumber");
@@ -61,8 +61,8 @@ class ProfileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SizedBox(
-        width: 700, // 9 units wide
-        height: 450, // 6 units tall
+        width: 700,
+        height: 450,
         child: Card(
           elevation: 8,
           shape: RoundedRectangleBorder(
@@ -73,16 +73,13 @@ class ProfileCard extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Profile image
                 const CircleAvatar(
                   radius: 60,
                   backgroundImage: AssetImage("assets/images/profile.jpg"),
                 ),
                 const SizedBox(height: 10),
-
-                // Name and title
                 const Text(
-                  "Juliana Musiimenta",
+                  "WANYETSE CHARITY",
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -96,12 +93,9 @@ class ProfileCard extends StatelessWidget {
                     color: Colors.grey,
                   ),
                 ),
-
                 const SizedBox(height: 20),
                 const Divider(thickness: 1),
-
                 const SizedBox(height: 10),
-                // Phone row
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -111,29 +105,24 @@ class ProfileCard extends StatelessWidget {
                       tooltip: "Call",
                     ),
                     const SizedBox(width: 10),
-                    InkWell(
-                      onTap: callPhone,
-                      child: Text(phoneNumber),
-                    ),
+                    InkWell(onTap: callPhone, child: Text(phoneNumber)),
                   ],
                 ),
-                // WhatsApp row
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     IconButton(
-                      icon: const FaIcon(FontAwesomeIcons.whatsapp, color: Colors.green),
+                      icon: const FaIcon(FontAwesomeIcons.whatsapp,
+                          color: Colors.green),
                       onPressed: openWhatsApp,
                       tooltip: "Chat on WhatsApp",
                     ),
                     const SizedBox(width: 10),
                     InkWell(
-                      onTap: openWhatsApp,
-                      child: const Text("+256 706192292"),
-                    ),
+                        onTap: openWhatsApp,
+                        child: const Text("+256 746230684")),
                   ],
                 ),
-                // Email row
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -143,10 +132,7 @@ class ProfileCard extends StatelessWidget {
                       tooltip: "Send Email",
                     ),
                     const SizedBox(width: 10),
-                    InkWell(
-                      onTap: sendEmail,
-                      child: Text(emailAddress),
-                    ),
+                    InkWell(onTap: sendEmail, child: Text(emailAddress)),
                   ],
                 ),
               ],
